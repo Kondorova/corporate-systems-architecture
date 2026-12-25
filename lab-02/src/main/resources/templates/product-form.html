@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Cosmetics Store — Товар</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f8f5f7;
+            color: #333;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+        }
+
+        h1 { color: #a34d78; }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 5px;
+        }
+
+        input, select {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            margin-top: 25px;
+            background: #a34d78;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        a {
+            margin-left: 15px;
+            color: #555;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1 th:text="${product.id == null}
+        ? 'Добавление товара'
+        : 'Редактирование товара'">
+        Товар
+    </h1>
+
+    <form th:action="@{/products/save}" method="post">
+
+        <input type="hidden" name="id"
+               th:if="${product.id != null}"
+               th:value="${product.id}">
+
+        <label for="name">Название:</label>
+        <input type="text" id="name" name="name"
+               th:value="${product.name}"
+               maxlength="150" required>
+
+        <label for="category">Категория:</label>
+        <input type="text" id="category" name="category"
+               th:value="${product.category}"
+               maxlength="100" required>
+
+        <label for="price">Цена, ₽:</label>
+        <input type="number" id="price" name="price"
+               th:value="${product.price}"
+               min="0" step="0.01" required>
+
+        <label for="quantity">Количество на складе:</label>
+        <input type="number" id="quantity" name="quantity"
+               th:value="${product.quantity}"
+               min="0" step="1" required>
+
+        <label for="brandId">Бренд:</label>
+        <select id="brandId" name="brandId" required>
+            <option value="">Выберите бренд</option>
+
+            <option th:each="b : ${brands}"
+                    th:value="${b.id}"
+                    th:text="${b.name}"
+                    th:selected="${product.brand != null
+                        and product.brand.id == b.id}">
+            </option>
+        </select>
+
+        <button type="submit">Сохранить</button>
+        <a th:href="@{/products}">Отмена</a>
+
+    </form>
+
+</div>
+</body>
+</html>
